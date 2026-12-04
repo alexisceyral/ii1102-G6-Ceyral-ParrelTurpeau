@@ -10,10 +10,12 @@ public class Main {
     public static void main(String[] args) {
         ExempleLecture lecteur = new ExempleLecture("user/test.csv");
         lecteur.lireFichier();
+        ExempleEcriture ecriture = new ExempleEcriture("user/test.csv");
 
         Aéroport aeroport = new Aéroport();
         aeroport.affecterVol("Plateforme internationale", "Paris", "Charles de Gaulle");
         System.out.println("Aéroport : " + aeroport.getNom() + " | " + aeroport.getVille() + " | " + aeroport.getDescription());
+        ecriture.ecrireFichier(aeroport.getNom() + aeroport.getVille() + aeroport.getDescription());
 
         aeroport.affecterVol("Hub principal", "Roissy", "CDG");
         System.out.println("Aéroport modifié : " + aeroport.getNom() + " | " + aeroport.getVille() + " | " + aeroport.getDescription());
