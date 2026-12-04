@@ -27,7 +27,7 @@ public class Avion {
             return false;
         }
         vols.add(vol);
-        vol.ajouter(this);
+        Avion.ajouter(this);
         return true;
     }
 

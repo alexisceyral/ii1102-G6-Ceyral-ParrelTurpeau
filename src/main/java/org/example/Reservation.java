@@ -18,7 +18,7 @@ public class Reservation {
 
     Reservation(Passager passager, Vol vol) {
         if (passager == null || vol == null) {
-            throw new IllegalAccessException("Une réservation exige un passager et un vol.");
+            throw new IllegalArgumentException("Une réservation exige un passager et un vol.");
         }
 
     this.numeroReservation ="RES-"+compteur;

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import static org.example.Reservation.reservations;
+
 
 public class Vol {
     private String numeroVol;
@@ -67,7 +67,8 @@ public class Vol {
     }
 
     public boolean chevauche(Vol autre) {
-        return etat != EtatVol.ANNULE && autre.getEtat() != EtatVol.ANNULE
+        return !etat.equals("ANNULE")
+                && !autre.getEtat().equals("ANNULE")
                 && DateHeureDepart.isBefore(autre.getDateHeureArrivee())
                 && DateHeureArrivee.isAfter(autre.getDateHeureDepart());
     }
