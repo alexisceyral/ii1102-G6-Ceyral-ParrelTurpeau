@@ -1,0 +1,6 @@
+package org.example;
+
+public enum EtatVol {
+    PLANIFIE,
+    ANNULE
+}
