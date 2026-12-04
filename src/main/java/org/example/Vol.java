@@ -10,17 +10,17 @@ import java.util.List;
 
 public class Vol {
     private String numeroVol;
-    private Aéroport Origine;
-    private Aéroport Destination;
+    private Aéroport origine;
+    private Aéroport destination;
     private LocalDateTime DateHeureDepart;
     private LocalDateTime DateHeureArrivee;
-    private String Etat;
+    private String etat;
 
     public void planifierVol(Avion avion,LocalDateTime depart,LocalDateTime arrivee){
 
     }
     public void annulerVol(){
-        Etat = "Annulé";
+        etat = "Annulé";
     }
 
     public void modifierVol(LocalDateTime depart,LocalDateTime arrivee){
@@ -40,11 +40,22 @@ public class Vol {
         return passagers;
     }
 
+    public LocalDateTime getDateHeureArrivee() {
+        return DateHeureArrivee;
+    }
+
+    public LocalDateTime getDateHeureDepart() {
+        return DateHeureDepart;
+    }
+
+    public String getEtat() {
+        return etat;
+    }
 
     public boolean chevauche(Vol autre) {
         return etat != EtatVol.ANNULE && autre.getEtat() != EtatVol.ANNULE
-                && dateHeureDepart.isBefore(autre.getDateHeureArrivee())
-                && dateHeureArrivee.isAfter(autre.getDateHeureDepart());
+                && DateHeureDepart.isBefore(autre.getDateHeureArrivee())
+                && DateHeureArrivee.isAfter(autre.getDateHeureDepart());
     }
 
     // ===================== CRUD (IA) =====================

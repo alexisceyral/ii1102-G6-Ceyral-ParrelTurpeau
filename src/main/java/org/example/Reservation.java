@@ -17,16 +17,18 @@ public class Reservation {
     private Vol vol;
 
     Reservation(Passager passager, Vol vol) {
-        if (passager == null || vol == null ) {
+        if (passager == null || vol == null) {
             throw new IllegalAccessException("Une réservation exige un passager et un vol.");
         }
-    }
-    this.numeroReservation = "RES-" + compteur;
+
+    this.numeroReservation ="RES-"+compteur;
     compteur++;
-    this.dateReservation = LocalDateTime.now();
-    this.statut = StatutReservation.EN_ATTENTE;
-    this.passager = passager;
-    this.vol = vol;
+    this.dateReservation =LocalDateTime.now();
+    this.statut =StatutReservation.EN_ATTENTE;
+    this.passager =passager;
+    this.vol =vol;
+    }
+
 
    public void confirmerReservation(){
         if (statut != StatutReservation.EN_ATTENTE){

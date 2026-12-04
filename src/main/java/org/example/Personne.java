@@ -19,7 +19,9 @@ public class Personne {
         this.contact = contact;
 
     }
-
+    public String getNom(){
+        return nom;
+    }
     public String obtenirInfo() {
         return "[" + identifiant + "] " + nom + " | Adresse : " + adresse + " | Contact : " + contact;
     }
