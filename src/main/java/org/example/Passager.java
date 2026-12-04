@@ -44,7 +44,7 @@ public class Passager extends Personne {
     }
     @Override
     public  String obtenirInfos() {
-        return super.obtenirInfo() + " Passeport :" +passeport + "Réservations : " + reservations.size()
+        return super.obtenirInfos() + " Passeport :" +passeport + "Réservations : " + reservations.size()
     }
     public  String getPasseport() {
         return passeport;

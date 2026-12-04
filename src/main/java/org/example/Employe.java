@@ -17,7 +17,7 @@ public abstract class Employe extends Personne {
     public abstract String obtenirRole ();
 
     @Override
-    public String obtenirInfos () {
+    public String obtenirInfos() {
         return super.obtenirInfos()+ "N° employé : " + numeroEmploye
                 + "/ Embauché le : " + dateEmbauche + " / Rôle :" + obtenirRole();
 
