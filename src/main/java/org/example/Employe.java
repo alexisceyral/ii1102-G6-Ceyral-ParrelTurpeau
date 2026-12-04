@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.time.LocalDate;
 
 
-public class Employe extends Personne {
+public abstract class Employe extends Personne {
     private String numeroEmploye;
     private LocalDate dateEmbauche;
 
@@ -17,7 +17,7 @@ public class Employe extends Personne {
     public abstract String obtenirRole ();
 
     @Override
-    public String obtenirInfos () {
+    public String obtenirInfos() {
         return super.obtenirInfos()+ "N° employé : " + numeroEmploye
                 + "/ Embauché le : " + dateEmbauche + " / Rôle :" + obtenirRole();
 

@@ -32,7 +32,7 @@ public class Passager extends Personne {
     }
     public void annluerReservation (Reservation reservation) {
         if (reservation == null || reservation.getPassager() != this ) {
-            throw new IllegalArgumentException("Cette réservation n'appartient pas à " + getNom() + ".");
+            throw new IllegalArgumentException("Cette réservation n'appartient pas à " + getNom() + ".")
         }
 
         reservation.annulerReservation();
@@ -44,7 +44,7 @@ public class Passager extends Personne {
     }
     @Override
     public  String obtenirInfos() {
-        return super.obtenirInfo() + " Passeport :" +passeport + "Réservations : " + reservations.size();
+        return super.obtenirInfos() + " Passeport :" +passeport + "Réservations : " + reservations.size()
     }
     public  String getPasseport() {
         return passeport;

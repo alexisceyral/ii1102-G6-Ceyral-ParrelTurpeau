@@ -22,7 +22,7 @@ public class Personne {
     public String getNom(){
         return nom;
     }
-    public String obtenirInfo() {
+    public String obtenirInfos() {
         return "[" + identifiant + "] " + nom + " | Adresse : " + adresse + " | Contact : " + contact;
     }
 
