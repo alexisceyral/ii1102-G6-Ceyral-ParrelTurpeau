@@ -1,12 +1,21 @@
 package org.example;
 
 import java.time.LocalDate;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
 
 public class Main {
     public static void main(String[] args) {
+        ExempleLecture lecteur = new ExempleLecture("user/test.csv");
+        lecteur.lireFichier();
+        ExempleEcriture ecriture = new ExempleEcriture("user/test.csv");
+
         Aéroport aeroport = new Aéroport();
         aeroport.affecterVol("Plateforme internationale", "Paris", "Charles de Gaulle");
         System.out.println("Aéroport : " + aeroport.getNom() + " | " + aeroport.getVille() + " | " + aeroport.getDescription());
+        ecriture.ecrireFichier(aeroport.getNom() + aeroport.getVille() + aeroport.getDescription());
 
         aeroport.affecterVol("Hub principal", "Roissy", "CDG");
         System.out.println("Aéroport modifié : " + aeroport.getNom() + " | " + aeroport.getVille() + " | " + aeroport.getDescription());
@@ -36,5 +45,6 @@ public class Main {
         hotesse.setQualification("Chef de cabine");
         System.out.println("Personnel cabine modifié : " + hotesse.getQualification());
         System.out.println(hotesse.obtenirInfos());
+
     }
 }
