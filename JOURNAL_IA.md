@@ -5,5 +5,5 @@ Les colonnes « Gardé » et « Rejeté / corrigé » sont remplies par le binô
 
 | Date | Issue / PR | Outil | Demande faite à l'IA | Gardé | Rejeté / corrigé (pourquoi) |
 |-------|------------|-------|----------------------|-------|-----------------------------|
-| 27/11 | – / branche `mainclaude` | Claude Code | Ajouter dans chaque classe les méthodes CRUD (ajouter, chercher, modifier, supprimer) [IA autorisée] | *à compléter après revue* | Premier essai (commit f38abdd) annulé par l'IA elle-même (commit 13043e3) : il réécrivait des zones [Humain] (modèle du domaine, obtenirInfos, obtenirRole). CRUD refait sans toucher au code humain. 2-ème commit accepté après review des 2 humains |
+| 27/11 | – / branche `mainclaude` | Claude Code | Ajouter dans chaque classe les méthodes CRUD (ajouter, chercher, modifier, supprimer) [IA autorisée] | *Accepté* | Premier essai (commit f38abdd) annulé par l'IA elle-même (commit 13043e3) : il réécrivait des zones [Humain] (modèle du domaine, obtenirInfos, obtenirRole). CRUD refait sans toucher au code humain. 2-ème commit accepté après review des 2 humains |
 
