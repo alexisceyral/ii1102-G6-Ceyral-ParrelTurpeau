@@ -6,9 +6,15 @@ import java.io.IOException;
 
 public class ExempleLecture {
 
-    public static void main(String[] args) {
+    private String pathFile;
 
-        String pathFile = "user/test.csv";
+    // Constructeur : reçoit le chemin du fichier
+    public ExempleLecture(String pathFile) {
+        this.pathFile = pathFile;
+    }
+
+    // Méthode pour lire le fichier
+    public void lireFichier() {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(pathFile))) {
 

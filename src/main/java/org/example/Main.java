@@ -8,6 +8,9 @@ import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) {
+        ExempleLecture lecteur = new ExempleLecture("user/test.csv");
+        lecteur.lireFichier();
+
         Aéroport aeroport = new Aéroport();
         aeroport.affecterVol("Plateforme internationale", "Paris", "Charles de Gaulle");
         System.out.println("Aéroport : " + aeroport.getNom() + " | " + aeroport.getVille() + " | " + aeroport.getDescription());
