@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import static org.example.Reservation.reservations;
+
 public class Vol {
     private String numeroVol;
     private Aéroport origine;
@@ -15,7 +17,7 @@ public class Vol {
     private LocalDateTime DateHeureDepart;
     private LocalDateTime DateHeureArrivee;
     private String etat;
-
+    private List<Reservation> reservations = new ArrayList<>();
     public void planifierVol(Avion avion,LocalDateTime depart,LocalDateTime arrivee){
 
     }
@@ -50,6 +52,18 @@ public class Vol {
 
     public String getEtat() {
         return etat;
+    }
+
+    public Aéroport getDestination() {
+        return destination;
+    }
+
+    public Aéroport getOrigine() {
+        return origine;
+    }
+
+    public String getNumeroVol() {
+        return numeroVol;
     }
 
     public boolean chevauche(Vol autre) {

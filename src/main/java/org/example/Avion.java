@@ -10,9 +10,7 @@ public class Avion {
     private String Modèle;
     private String Capacité;
 
-    public void affecterVol(Vol vol){
 
-    }
     private final List<Vol> vols = new ArrayList<>();
 
     public boolean verifierDisponibilite(Vol nouveauVol) {
@@ -29,7 +27,7 @@ public class Avion {
             return false;
         }
         vols.add(vol);
-        vol.setAvion(this);
+        vol.ajouter(this);
         return true;
     }
 
