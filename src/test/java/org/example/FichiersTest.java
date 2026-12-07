@@ -67,4 +67,32 @@ TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
         List<Vol> vols = Compagnie.importFlights(csv);
         assertTrue(vols.isEmpty());
     }
+    @Test
+    void importIgnoreArriveeAvantDepart(@TempDir Path dossier)
+            throws IOException {
+        Path csv = dossier.resolve("Vols.csv");
+        Files.writeString(csv, """
+    Code;Origine;Destination;Depart;Arrivee
+    TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
+    """);
+        List<Vol> vols = Compagnie.importFlights(csv);
+        assertTrue(vols.isEmpty());
+    }
+    @Test
+    void importIgnoreDateInvalide(@TempDir Path dossier)
+            throws IOException {
+        Path csv = dossier.resolve("Vols.csv");
+        Files.writeString(csv, """
+    Code;Origine;Destination;Depart;Arrivee
+    TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
+    """);
+        List<Vol> vols = Compagnie.importFlights(csv);
+        assertTrue(vols.isEmpty());
+    }
+    @Test
+    void importFichierInexistant(@TempDir Path dossier) {
+        Path csv = dossier.resolve("Vols.csv");
+        assertThrows(IOException.class, () -> Compagnie.importFlights(csv));
+    }
+
 }
