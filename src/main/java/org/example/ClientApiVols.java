@@ -26,15 +26,21 @@ public class ClientApiVols {
     public record ReponseVols(List<VolJson> vols) {}
 
     private final String urlBase;
-    private final HttpClient client = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(5))
-            .build();
+    ///private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+    private final HttpClient client;
     private final ObjectMapper mapper = new ObjectMapper()
             .registerModule(new JavaTimeModule())
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
     public ClientApiVols(String urlBase) {
+        this(urlBase, HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(5))
+                .build());
+    }
+
+    public ClientApiVols(String urlBase, HttpClient client) {
         this.urlBase = urlBase;
+        this.client = client;
     }
 
     public List<Vol> chargerVols() {
