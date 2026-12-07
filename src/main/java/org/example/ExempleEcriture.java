@@ -1,8 +1,11 @@
+
 package org.example;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class ExempleEcriture {
 
@@ -16,9 +19,7 @@ public class ExempleEcriture {
     // Méthode pour écrire dans le fichier
     public void ecrireFichier(String contenu) {
 
-        try (java.io.BufferedWriter writer =
-                     new java.io.BufferedWriter(
-                             new java.io.FileWriter(pathFile))) {
+        try (java.io.BufferedWriter writer = Files.newBufferedWriter(Path.of(pathFile),StandardCharsets.UTF_8)){
 
             writer.write(contenu);
             writer.newLine();
