@@ -16,7 +16,20 @@ public class FichiersTest {
         Path csv = dossier.resolve("Vols.csv");
         Files.writeString(csv, """
 Code;Origine;Destination;Depart;Arrivee
-TO350;CD;FCO;2026-12-25T10:15;2026-12-25T12:20
+TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
+ligne-invalide
+""");
+        List<Vol> vols = Compagnie.importFlights(csv);
+        assertEquals(1, vols.size());
+        assertEquals("TO350", vols.get(0).getNumeroVol());
+    }
+    @Test
+    void importLitDeuxVolsCorrects(@TempDir Path dossier)
+            throws IOException {
+        Path csv = dossier.resolve("Vols.csv");
+        Files.writeString(csv, """
+Code;Origine;Destination;Depart;Arrivee
+TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
 ligne-invalide
 """);
         List<Vol> vols = Compagnie.importFlights(csv);
