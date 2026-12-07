@@ -74,7 +74,7 @@ TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
         Path csv = dossier.resolve("Vols.csv");
         Files.writeString(csv, """
     Code;Origine;Destination;Depart;Arrivee
-    TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
+    TO350;CDG;FCO;2026-12-25T12:20;2026-12-25T10:15
     """);
         List<Vol> vols = Compagnie.importFlights(csv);
         assertTrue(vols.isEmpty());
@@ -85,7 +85,7 @@ TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
         Path csv = dossier.resolve("Vols.csv");
         Files.writeString(csv, """
     Code;Origine;Destination;Depart;Arrivee
-    TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
+    TO350;CDG;FCO;2026-13-45T10:15;2026-12-25T12:20
     """);
         List<Vol> vols = Compagnie.importFlights(csv);
         assertTrue(vols.isEmpty());
