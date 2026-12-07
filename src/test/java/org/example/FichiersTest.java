@@ -130,7 +130,7 @@ OLD1;Bob;TO761;RES-0
         saveReservationFile(csv, r);
         List<String> lignes = Files.readAllLines(csv);
         assertEquals(3, lignes.size());
-        assertEquals("OLD1;Bob;TO761;RES-Q", lignes.get(1));
+        assertEquals("OLD1;Bob;TO761;RES-0", lignes.get(1));
         assertTrue(lignes.get(2) .startsWith("AB123;Alice Martin;TO350;"));
     }
 
