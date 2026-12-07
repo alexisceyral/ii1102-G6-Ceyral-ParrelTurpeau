@@ -101,7 +101,7 @@ TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
         cdg.affecterVol("Roissy", "Paris", "CDG");
         Aéroport fco = new Aéroport();
         fco.affecterVol("Fiumicino", "Rome", "FCO");
-        Vol vol = new Vol("T0350", cdg, fco,
+        Vol vol = new Vol("TO350", cdg, fco,
                 LocalDateTime.of(2026, 12, 25, 10, 15),
                 LocalDateTime.of(2026, 12, 25, 12, 20));
         Passager passager = new Passager("ID-" + passeport, nom,
@@ -117,26 +117,26 @@ TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
         List<String> lignes = Files.readAllLines(csv);
         assertEquals(2, lignes.size());
         assertEquals("Passeport;Nom;CodeVol;NumeroReservation", lignes.get(0));
-        assertEquals("AB123; Alice Martin;TO350;" + r.getNumeroReservation(), lignes.get(1));
+        assertEquals("AB123;Alice Martin;TO350;" + r.getNumeroReservation(), lignes.get(1));
     }
     @Test
     void saveAjouteALaFinSansEffacer(@TempDir Path dossier) throws IOException {
         Path csv = dossier.resolve("passagers.csv");
         Files.writeString(csv, """
-Passeport; Nom; CodeVol; NumeroReservation
-OLD1; Bob; T0761; RES-0
+Passeport;Nom;CodeVol;NumeroReservation
+OLD1;Bob;TO761;RES-0
 """);
         Reservation r = nouvelleReservation("Alice Martin", "AB123");
         saveReservationFile(csv, r);
         List<String> lignes = Files.readAllLines(csv);
         assertEquals(3, lignes.size());
-        assertEquals("OLD1; Bob;T0761;RES-Q", lignes.get(1));
-        assertTrue(lignes.get(2) .startsWith("AB123;Alice Martin;T0350;"));
+        assertEquals("OLD1;Bob;TO761;RES-Q", lignes.get(1));
+        assertTrue(lignes.get(2) .startsWith("AB123;Alice Martin;TO350;"));
     }
 
     @Test
     void saveDeuxReservationsDansLOrdre(@TempDir Path dossier) throws IOException {
-    Path csv = dossier.resolve("passagers,csv");
+    Path csv = dossier.resolve("passagers.csv");
     Compagnie.saveReservationFile(csv, nouvelleReservation("Alice", "AB123"));
     Compagnie.saveReservationFile(csv, nouvelleReservation("Bob", "CD456"));
     List<String> lignes = Files.readAllLines(csv);
