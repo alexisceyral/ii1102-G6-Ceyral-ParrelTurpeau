@@ -176,7 +176,7 @@ class GestionVolsTest {
         Vol vol = new Vol();
 
         Reservation premiere = passager.reserverVol(vol);
-        passager.annluerReservation(premiere);
+        passager.annulerReservation(premiere);
 
         assertEquals(
                 StatutReservation.ANNULEE,
@@ -281,12 +281,12 @@ class GestionVolsTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> autre.annluerReservation(reservation)
+                () -> autre.annulerReservation(reservation)
         );
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> proprietaire.annluerReservation(null)
+                () -> proprietaire.annulerReservation(null)
         );
     }
 
