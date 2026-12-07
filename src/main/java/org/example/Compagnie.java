@@ -8,6 +8,11 @@ import java.util.List;
 
 public class Compagnie {
     public static List<Vol> importFlights(Path fichier) throws IOException {
+        return new ArrayList<>();
+    }
+
+    public static void saveReservationFile(Path fichier, Reservation reservation) throws IOException {
 
     }
+
 }
