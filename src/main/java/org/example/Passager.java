@@ -30,7 +30,7 @@ public class Passager extends Personne {
         reservations.add(r);
         return r;
     }
-    public void annluerReservation (Reservation reservation) {
+    public void annulerReservation (Reservation reservation) {
         if (reservation == null || reservation.getPassager() != this ) {
             throw new IllegalArgumentException("Cette réservation n'appartient pas à " + getNom() + ".");
         }
