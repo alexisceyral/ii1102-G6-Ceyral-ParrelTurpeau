@@ -36,4 +36,12 @@ TO761;LYS;PRG;2026-12-25T12:25;2026-12-25T14:10
         assertEquals(2, vols.size());
         assertEquals("TO350", vols.get(0).getNumeroVol());
     }
+    @Test
+    void importFichierVide(@TempDir Path dossier)
+            throws IOException {
+        Path csv = dossier.resolve("Vols.csv");
+        Files.writeString(csv, "");
+        List<Vol> vols = Compagnie.importFlights(csv);
+        assertTrue(vols.isEmpty());
+    }
 }
