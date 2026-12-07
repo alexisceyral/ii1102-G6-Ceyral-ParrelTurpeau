@@ -15,8 +15,8 @@ public class FichiersTest {
             throws IOException {
         Path csv = dossier.resolve("Vols.csv");
         Files.writeString(csv, """
-Code;Dep;Arriv;Date;Heure
-TO350;Paris;Rome;25-12;10:15
+Code;Origine;Destination;Depart;Arrivee
+TO350;CD;FCO;2026-12-25T10:15;2026-12-25T12:20
 ligne-invalide
 """);
         List<Vol> vols = Compagnie.importFlights(csv);
