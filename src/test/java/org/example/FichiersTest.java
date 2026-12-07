@@ -6,12 +6,8 @@ import java.nio.file.Path;
 import java.nio.file.Files;
 import java.util.List;
 import java.time.LocalDateTime;
-
-import static com.sun.tools.classfile.Opcode.get;
-import static java.nio.file.Files.size;
 import static org.example.Compagnie.saveReservationFile;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.startsWith;
 
 
 public class FichiersTest {
