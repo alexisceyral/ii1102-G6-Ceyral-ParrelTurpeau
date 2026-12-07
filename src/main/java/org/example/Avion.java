@@ -12,7 +12,26 @@ public class Avion {
 
 
     private final List<Vol> vols = new ArrayList<>();
+    public Avion() {
+    }
 
+    public Avion(String immatriculation, String modele, String capacite) {
+        this.Immatriculation = immatriculation;
+        this.Modèle = modele;
+        this.Capacité = capacite;
+    }
+
+    public String getImmatriculation() {
+        return Immatriculation;
+    }
+
+    public String getModele() {
+        return Modèle;
+    }
+
+    public String getCapacite() {
+        return Capacité;
+    }
     public boolean verifierDisponibilite(Vol nouveauVol) {
         for (Vol vol : vols) {
             if (vol.chevauche(nouveauVol)) {

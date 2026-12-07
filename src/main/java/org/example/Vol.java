@@ -17,9 +17,48 @@ public class Vol {
     private LocalDateTime DateHeureDepart;
     private LocalDateTime DateHeureArrivee;
     private String etat;
+    private Avion avion;
     private List<Reservation> reservations = new ArrayList<>();
-    public void planifierVol(Avion avion,LocalDateTime depart,LocalDateTime arrivee){
+    public Vol() {
+    }
 
+    public Vol(String numeroVol, Aéroport origine, Aéroport destination,
+               LocalDateTime depart, LocalDateTime arrivee) {
+
+        if (numeroVol == null || origine == null || destination == null
+                || depart == null || arrivee == null
+                || !arrivee.isAfter(depart)) {
+            throw new IllegalArgumentException(
+                    "Les informations du vol sont invalides.");
+        }
+
+        this.numeroVol = numeroVol;
+        this.origine = origine;
+        this.destination = destination;
+        this.DateHeureDepart = depart;
+        this.DateHeureArrivee = arrivee;
+        this.etat = "Planifié";
+    }
+    public void planifierVol(Avion avion,
+                             LocalDateTime depart,
+                             LocalDateTime arrivee) {
+
+        if (avion == null || depart == null || arrivee == null
+                || !arrivee.isAfter(depart)) {
+            throw new IllegalArgumentException("Avion ou horaires invalides.");
+        }
+
+        if (!avion.affecterVol(this)) {
+            throw new IllegalStateException(
+                    "L'avion n'est pas disponible pour ce vol.");
+        }
+
+        modifierVol(depart, arrivee);
+        this.avion = avion;
+        this.etat = "Planifié";
+    }
+    public Avion getAvion() {
+        return avion;
     }
     public void annulerVol(){
         etat = "Annulé";
@@ -67,8 +106,10 @@ public class Vol {
     }
 
     public boolean chevauche(Vol autre) {
-        return !etat.equals("ANNULE")
-                && !autre.getEtat().equals("ANNULE")
+        return !"ANNULE".equals(etat)
+                && !"Annulé".equals(etat)
+                && !"ANNULE".equals(autre.getEtat())
+                && !"Annulé".equals(autre.getEtat())
                 && DateHeureDepart.isBefore(autre.getDateHeureArrivee())
                 && DateHeureArrivee.isAfter(autre.getDateHeureDepart());
     }
