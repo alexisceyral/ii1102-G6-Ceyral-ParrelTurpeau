@@ -57,4 +57,14 @@ TO350;CDG;FCO;2026-12-25T10:15;2026-12-25T12:20
         assertEquals(1, vols.size());
         assertEquals("TO350", vols.get(0).getNumeroVol());
     }
+    @Test
+    void importSeulementEnTete(@TempDir Path dossier)
+            throws IOException {
+        Path csv = dossier.resolve("Vols.csv");
+        Files.writeString(csv, """
+    Code;Origine;Destination;Depart;Arrivee
+    """);
+        List<Vol> vols = Compagnie.importFlights(csv);
+        assertTrue(vols.isEmpty());
+    }
 }
