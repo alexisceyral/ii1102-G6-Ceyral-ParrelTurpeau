@@ -1,0 +1,31 @@
+{
+  "vols": [
+    {
+      "numeroVol": "AF123",
+      "origine": { "nom": "CDG", "ville": "Paris", "description": "Roissy-Charles de Gaulle" },
+      "destination": { "nom": "NCE", "ville": "Nice", "description": "Nice Côte d'Azur" },
+      "depart": "2026-12-20T08:00:00",
+      "arrivee": "2026-12-20T09:35:00",
+      "etat": "PLANIFIE",
+      "avion": { "immatriculation": "F-HBXA", "modele": "Airbus A320", "capacite": "180" }
+    },
+    {
+      "numeroVol": "AF124",
+      "origine": { "nom": "NCE", "ville": "Nice", "description": "Nice Côte d'Azur" },
+      "destination": { "nom": "CDG", "ville": "Paris", "description": "Roissy-Charles de Gaulle" },
+      "depart": "2026-12-20T11:00:00",
+      "arrivee": "2026-12-20T12:40:00",
+      "etat": "PLANIFIE",
+      "avion": { "immatriculation": "F-HBXA", "modele": "Airbus A320", "capacite": "180" }
+    },
+    {
+      "numeroVol": "AF456",
+      "origine": { "nom": "CDG", "ville": "Paris", "description": "Roissy-Charles de Gaulle" },
+      "destination": { "nom": "NCE", "ville": "Nice", "description": "Nice Côte d'Azur" },
+      "depart": "2026-12-21T07:30:00",
+      "arrivee": "2026-12-21T09:05:00",
+      "etat": "ANNULE",
+      "avion": { "immatriculation": "F-GKXB", "modele": "Boeing 737", "capacite": "160" }
+    }
+  ]
+}
